@@ -69,23 +69,24 @@ function getPeriodLabel(){ for(var i=0;i<PERIODS.length;i++){ if(PERIODS[i].id==
 function baseStats(sp){ if(sp==='football') return {home:48,draw:26,away:26,dc_1x:74,dc_12:74,dc_x2:52,goals_over15:72,goals_over25:55,goals_over35:32,goals_under15:28,goals_under25:45,goals_under35:68,btts_yes:58,btts_no:42,red:22,nored:78,yellow_over:58,yellow_under:42,penalty:28,nopenalty:72,fouls_over:62,throw_over:68,throw_under:32,corners_over:60,medical:12,nogoal:9,addtime_over:48,var:38}; if(sp==='basketball') return {home:55,away:45,points_over:60,points_under:40,fouls_over:68,medical:18}; if(sp==='tennis') return {home:50,away:50,aces_over:65,medical:20}; return {home:50,away:50,points_over:58,fouls_over:60,medical:15,penalty:30,aces_over:60,wickets_over:60,red:30,ko:45}; }
 function vutaFootball(){
   var off=sikuOffset(); var d=new Date(); d.setDate(d.getDate()+off); var dateStr=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-  var apiUrl='https://'+API_HOST+'/fixtures?date='+dateStr;
-  // PROXY - Daraja la kupitisha request ili Browser isizuie
-  var proxyUrl='https://api.allorigins.win/raw?url='+encodeURIComponent(apiUrl);
-  return fetch(proxyUrl, {headers:{'x-apisports-key': API_KEY}}).then(function(r){ 
-    if(!r.ok) throw new Error('Server error: '+r.status);
-    return r.json(); 
-  }).then(function(data){
-    if(data && data.response && data.response.length===0){
-      // Kama hakuna mechi leo kwenye API, jaribu kesho - kuna siku hakuna ligi
-      throw new Error('API imerudi lakini hakuna mechi tarehe '+dateStr);
+  // TheSportsDB - BURE, Haina Key, Inafanya kazi kwenye Browser
+  var url='https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d='+dateStr+'&s=Soccer';
+  return fetch(url).then(function(r){ return r.json(); }).then(function(data){
+    if(!data || !data.events || !data.events.length){
+      // Kama hakuna siku hii, jaribu ligi kubwa tu
+      throw new Error('Hakuna mechi za Soccer siku hii ('+dateStr+') kwenye TheSportsDB. Jaribu Siku nyingine (Kesho / Wiki Hii).');
     }
-    if(!data||!data.response) throw new Error('API haikuleta data');
-    data.response.forEach(function(f){ try{ var hn=f.teams.home.name; var an=f.teams.away.name; var lgName=f.league.name+' - '+f.league.country; var st=baseStats('football'); if(lgName.toLowerCase().indexOf('champions')!==-1){ st.red=35; st.penalty=45; } if(lgName.toLowerCase().indexOf('tanzania')!==-1){ st.red=68; st.fouls_over=88; } var obj={sport:'football',teams:hn+' vs '+an,league:lgName,isLive:true}; for(var k in st) obj[k]=st[k]; LIVE_MECHI.push(obj); }catch(e){} });
+    data.events.forEach(function(f){ try{
+      var hn=f.strHomeTeam; var an=f.strAwayTeam; if(!hn||!an) return;
+      var lgName=(f.strLeague||'Football')+' - '+(f.strCountry||'');
+      var st=baseStats('football');
+      if(lgName.toLowerCase().indexOf('tanzania')!==-1 || hn.toLowerCase().indexOf('simba')!==-1 || an.toLowerCase().indexOf('yanga')!==-1){ st.red=68; st.fouls_over=88; }
+      var obj={sport:'football',teams:hn+' vs '+an,league:lgName,isLive:true};
+      for(var k in st) obj[k]=st[k]; LIVE_MECHI.push(obj);
+    }catch(e){} });
   }).catch(function(err){
-    // Onyesha shida halisi kwenye screen - sio kuficha
     var box=document.getElementById('mechiOut');
-    if(box) box.innerHTML='<div class="notif" style="border-color:#ff5252">❌ SHIDA HALISI: '+err.message+'<br><br>1) Key yako ni mpya baada ya Regenerate?<br>2) Uko na Internet?<br>3) Jaribu tena baada ya dakika 1 - API-SPORTS wakati mwingine inachelewa.</div>';
+    if(box) box.innerHTML='<div class="notif" style="border-color:#ff5252">❌ '+err.message+'<br><br>Jaribu kubadilisha Siku juu - weka <b>Kesho</b> au <b>Wiki Hii</b> halafu bonyeza OMBA tena.</div>';
   });
 }
 function ombaMechiLeo(){
