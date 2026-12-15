@@ -81,7 +81,7 @@ function ombaMechiLeo(){
   LIVE_MECHI=[];
   vutaFootball().then(function(){
     LIVE_LOADED=true;
-    if(!LIVE_MECHI.length){ box.innerHTML='<div class="notif">Hakuna mechi leo au API KEY sio sahihi. Angalia Key yako kwenye Dashboard.</div>'; return; }
+  if(!LIVE_MECHI.length){ box.innerHTML='<div class="notif">❌ API haikujibu. Angalia: 1) Key yako ina \' \' ? 2) Umeregenerate Key mpya? 3) Umefungua link na ?v=3000 ?<br><br>Nenda Dashboard - kama bado ni 0% Used, maana yake request haikufika.</div>'; return; }
     box.innerHTML='<div class="notif"><b>MECHI ZA UHAKIKA - '+LIVE_MECHI.length+' zimepatikana</b><br><small>Chanzo: API-SPORTS</small><br><br>'+LIVE_MECHI.slice(0,30).map(function(m){ return '<b>'+m.teams+'</b> - '+m.league+'<br>'; }).join('')+'</div>';
     document.getElementById('chanzoShow').textContent='API-SPORTS - '+LIVE_MECHI.length+' mechi';
   });
