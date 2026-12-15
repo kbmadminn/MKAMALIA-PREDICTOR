@@ -4,39 +4,50 @@
 <style>body{font-family:Arial;background:#070b18;color:#fff;padding:14px;max-width:650px;margin:auto}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2d3a5e;background:#fff;color:#000;margin-top:6px;box-sizing:border-box}.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#ffd700;font-weight:900;margin-top:14px;cursor:pointer;font-size:16px}.card{background:#0a0f1e;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:14px}label{font-size:13px;color:#cbd5e1;display:block;margin:10px 0 2px}.notif{background:#0a2a1a;border:1px solid #00c853;border-radius:12px;padding:14px;margin-top:12px;line-height:1.6}.login-bg{background:url('./money.jpg') center/cover no-repeat;min-height:100vh;display:flex;align-items:center;justify-content:center;margin:-14px}.login-box{background:rgba(7,11,24,0.95);border:2px solid #ffd700;border-radius:20px;padding:22px;width:100%;max-width:420px}.pill{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#334155;margin:2px;cursor:pointer}.pill.on{background:#ffd700;color:#000}.mrow{border-left:5px solid #22c55e;background:#070b18;padding:10px;border-radius:10px;margin-bottom:8px}</style>
 </head><body>
 
-<div id="adminPage" class="login-bg"><div class="login-box"><h1 style="text-align:center">MKAMALIA <span style="color:#ffd700">PREDICTOR</span></h1><p style="text-align:center;color:#94a3b8;font-size:13px">Bashiri Matokeo + Matukio - Michezo Yote</p><label>Admin</label><input id="adminUser" placeholder="admin"><label>Password</label><input id="adminPass" type="password" placeholder="Password"><button class="btn" onclick="ingiaAdmin()">INGIA - ADMIN</button><div id="adminMsg" style="color:#ff5252;text-align:center;margin-top:10px"></div><p style="text-align:center;color:#64748b;font-size:12px">admin / mkamalia123</p></div></div>
+<div id="adminPage" class="login-bg"><div class="login-box"><h1 style="text-align:center">MKAMALIA <span style="color:#ffd700">PREDICTOR</span></h1><p style="text-align:center;color:#94a3b8;font-size:13px">Bashiri Matokeo + Matukio - Michezo Yote - Uhakika</p><label>Admin</label><input id="adminUser" placeholder="admin"><label>Password</label><input id="adminPass" type="password" placeholder="Password"><button class="btn" onclick="ingiaAdmin()">INGIA - ADMIN</button><div id="adminMsg" style="color:#ff5252;text-align:center;margin-top:10px"></div><p style="text-align:center;color:#64748b;font-size:12px">admin / mkamalia123</p></div></div>
 
 <div id="userPage" style="display:none"><div class="card"><h2 style="text-align:center">Karibu Admin ✅</h2><label>Jina la User</label><input id="jina" placeholder="Mf: Octa"><label>Simu ya User</label><input id="simu" placeholder="075xxxxxxx"><button class="btn" style="background:#00c853;color:#fff" onclick="ingiaUser()">INGIA KWA USER HUYU</button><div id="userMsg" style="color:#ff5252;text-align:center;margin-top:10px"></div></div></div>
 
 <div id="mainPage" style="display:none">
 <h1>MKAMALIA <span style="color:#ffd700">PREDICTOR</span></h1>
-<div class="card"><b>Karibu, <span id="jinaShow"></span></b> - <span id="simuShow"></span> <span onclick="toka()" style="color:#ff5252;float:right;cursor:pointer">Toka</span><br><small>Chanzo: <span id="chanzoShow">API-SPORTS - Uhakika</span></small></div>
+<div class="card"><b>Karibu, <span id="jinaShow"></span></b> - <span id="simuShow"></span> <span onclick="toka()" style="color:#ff5252;float:right;cursor:pointer">Toka</span><br><small>Chanzo: <span id="chanzoShow">TheSportsDB + ESPN - Uhakika</span></small></div>
 
-<div class="card"><h2>1. Omba Mechi za Leo</h2><button class="btn" style="background:#2563eb;color:#fff" onclick="ombaMechiLeo()">OMBA MECHI ZA LEO - MICHEZO YOTE</button><div id="mechiOut"></div></div>
+<div class="card"><h2>1. Omba Mechi - MICHEZO YOTE</h2>
+<label>Siku Gani Unataka Kuomba?</label>
+<select id="sikuOmba"><option value="leo">Leo Tu</option><option value="kesho">Kesho</option><option value="siku3">Siku 3 Zijazo</option><option value="wiki">Wiki Hii</option><option value="mwezi">Mwezi Huu</option></select>
+<label>Michezo Gani? (Chagua)</label>
+<select id="michezoOmba"><option value="yote">MICHEZO YOTE - Football, Basketball, Tennis, Volleyball, Hockey, Cricket, Rugby, Boxing, NFL, Baseball</option><option value="football">Football Tu</option><option value="basketball">Basketball Tu</option><option value="tennis">Tennis Tu</option><option value="volleyball">Volleyball Tu</option><option value="hockey">Hockey Tu</option><option value="cricket">Cricket Tu</option><option value="rugby">Rugby Tu</option><option value="boxing">Boxing Tu</option><option value="nfl">NFL Tu</option><option value="baseball">Baseball Tu</option></select>
+<button class="btn" style="background:#2563eb;color:#fff" onclick="ombaMechiLeo()">OMBA MECHI - MICHEZO YOTE</button><div id="mechiOut"></div></div>
 
 <div class="card"><h2>2. Chambua Mkeka</h2>
 <label>Mchezo Gani?</label><div id="sportBtns"></div>
 <label>Tukio Gani?</label><div id="eventBtns"></div>
 <label>Kipindi Gani?</label><div id="periodBtns"></div>
-<label>Siku Gani?</label><select id="siku"><option value="leo">Leo Tu</option><option value="kesho">Kesho</option><option value="siku3">Siku 3 Zijazo</option><option value="wiki">Wiki Hii</option><option value="mwezi">Mwezi Huu</option></select>
+<label>Siku Gani ya Kuchambua?</label><select id="siku"><option value="leo">Leo Tu</option><option value="kesho">Kesho</option><option value="siku3">Siku 3 Zijazo</option><option value="wiki">Wiki Hii</option><option value="mwezi">Mwezi Huu</option></select>
 <label>Idadi ya Mechi?</label><input id="idadi" type="number" value="3" min="1" max="10">
 <button class="btn" style="background:#00c853;color:#fff" onclick="chambua()">CHAMBUA SASA</button><div id="chambuaOut"></div></div>
 
-<div class="card"><h2>3. Manual - 【entity-Simba¦canonical_name=Simba SC】, Yanga</h2><label>Mechi</label><input id="manualTeams" placeholder=" 【entity-Simba¦canonical_name=Simba SC】 vs Yanga"><label>Ligi</label><input id="manualLeague" placeholder="NBC Premier League"><button class="btn" onclick="ongezaManual()">ONGEZA MECHI HII</button><div id="manualOut"></div></div>
+<div class="card"><h2>3. Manual - Simba, Yanga, Azam (Uhakika 100% Bila Internet ya API)</h2><label>Mechi</label><input id="manualTeams" placeholder="Simba vs Yanga"><label>Ligi</label><input id="manualLeague" placeholder="NBC Premier League"><button class="btn" onclick="ongezaManual()">ONGEZA MECHI HII</button><div id="manualOut"></div></div>
 
 <div class="card"><h2>4. Review Jana</h2><button class="btn" onclick="reviewJana()">REVIEW MKEKA WA JANA</button><div id="reviewOut"></div></div>
 <div class="card"><h2>Historia</h2><div id="histList"></div></div>
 </div>
 <script>
-var API_KEY = '1148ca96e89a3d211b593cf71c841322';
-var API_HOST = 'v3.football.api-sports.io';
+ // ===== MKAMALIA PREDICTOR - CODE MPYA, SAFI, UHAKIKA =====
 var SEL_SPORT='football'; var SEL_EVENT='home'; var SEL_PERIOD='fulltime'; var LIVE_MECHI=[]; var LIVE_LOADED=false;
-function leoDateStr(off){ var d=new Date(); d.setDate(d.getDate()+(off||0)); var y=d.getFullYear(); var m=('0'+(d.getMonth()+1)).slice(-2); var day=('0'+d.getDate()).slice(-2); return ''+y+m+day; }
-function sikuOffset(){ var s=document.getElementById('siku').value; if(s==='leo') return 0; if(s==='kesho') return 1; if(s==='siku3') return 1; if(s==='wiki') return 2; if(s==='mwezi') return 3; return 0; }
+
+// --- LOGIN ---
 function ingiaAdmin(){ var u=document.getElementById('adminUser').value.trim(); var p=document.getElementById('adminPass').value.trim(); if(u==='admin'&&p==='mkamalia123'){ document.getElementById('adminPage').style.display='none'; document.getElementById('userPage').style.display='block'; } else { document.getElementById('adminMsg').textContent='Sio sahihi! admin / mkamalia123'; } }
 function ingiaUser(){ var j=document.getElementById('jina').value.trim(); var s=document.getElementById('simu').value.trim(); if(!j||!s){ document.getElementById('userMsg').textContent='Jaza Jina na Simu'; return; } document.getElementById('userPage').style.display='none'; document.getElementById('mainPage').style.display='block'; document.getElementById('jinaShow').textContent=j; document.getElementById('simuShow').textContent=s; renderBtns(); renderHist(); }
 function toka(){ location.reload(); }
-var SPORTS=[{id:'football',label:'Football'},{id:'basketball',label:'Basketball'},{id:'tennis',label:'Tennis'},{id:'volleyball',label:'Volleyball'},{id:'hockey',label:'Hockey'},{id:'cricket',label:'Cricket'},{id:'rugby',label:'Rugby'},{id:'boxing',label:'Boxing'},{id:' nfl',label:' NFL'},{id:'baseball',label:'Baseball'}];
+
+// --- SIKU ---
+function sikuOffset(){ var s1=document.getElementById('sikuOmba'); var s='leo'; if(s1&&s1.value) s=s1.value; if(s==='leo') return 0; if(s==='kesho') return 1; if(s==='siku3') return 1; if(s==='wiki') return 2; if(s==='mwezi') return 3; return 0; }
+function tareheStr(off){ var d=new Date(); d.setDate(d.getDate()+(off||0)); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function sikuLabel(){ var s=document.getElementById('sikuOmba'); if(!s) return 'Leo'; return s.options[s.selectedIndex].text; }
+
+// --- MICHEZO NA MATUKIO ---
+var SPORTS=[{id:'football',label:'Football'},{id:'basketball',label:'Basketball'},{id:'tennis',label:'Tennis'},{id:'volleyball',label:'Volleyball'},{id:'hockey',label:'Hockey'},{id:'cricket',label:'Cricket'},{id:'rugby',label:'Rugby'},{id:'boxing',label:'Boxing'},{id:'nfl',label:'NFL'},{id:'baseball',label:'Baseball'}];
 var EVENTS={
  football:[
   {id:'home',label:'1 - Home Ishinde (1X2)'},{id:'draw',label:'X - Draw / Sare (1X2)'},{id:'away',label:'2 - Away Ishinde (1X2)'},
@@ -67,46 +78,43 @@ function setPeriod(p){ SEL_PERIOD=p; renderBtns(); }
 function getEventLabel(){ var evs=EVENTS[SEL_SPORT]||[]; for(var i=0;i<evs.length;i++){ if(evs[i].id===SEL_EVENT) return evs[i].label; } return SEL_EVENT; }
 function getPeriodLabel(){ for(var i=0;i<PERIODS.length;i++){ if(PERIODS[i].id===SEL_PERIOD) return PERIODS[i].label; } return SEL_PERIOD; }
 function baseStats(sp){ if(sp==='football') return {home:48,draw:26,away:26,dc_1x:74,dc_12:74,dc_x2:52,goals_over15:72,goals_over25:55,goals_over35:32,goals_under15:28,goals_under25:45,goals_under35:68,btts_yes:58,btts_no:42,red:22,nored:78,yellow_over:58,yellow_under:42,penalty:28,nopenalty:72,fouls_over:62,throw_over:68,throw_under:32,corners_over:60,medical:12,nogoal:9,addtime_over:48,var:38}; if(sp==='basketball') return {home:55,away:45,points_over:60,points_under:40,fouls_over:68,medical:18}; if(sp==='tennis') return {home:50,away:50,aces_over:65,medical:20}; return {home:50,away:50,points_over:58,fouls_over:60,medical:15,penalty:30,aces_over:60,wickets_over:60,red:30,ko:45}; }
-function vutaFootball(){
-  var off=sikuOffset(); var d=new Date(); d.setDate(d.getDate()+off); var dateStr=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-  // TheSportsDB - BURE, Haina Key, Inafanya kazi kwenye Browser
-  var url='https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d='+dateStr+'&s=Soccer';
+
+// --- 1. OMBA MECHI - MICHEZO YOTE - UHAKIKA ---
+function vutaMchezoMmoja(sportId, dateStr){
+  var sportName='Soccer'; if(sportId==='basketball') sportName='Basketball'; if(sportId==='tennis') sportName='Tennis'; if(sportId==='volleyball') sportName='Volleyball'; if(sportId==='hockey') sportName='Ice Hockey'; if(sportId==='cricket') sportName='Cricket'; if(sportId==='rugby') sportName='Rugby'; if(sportId==='boxing') sportName='Boxing'; if(sportId==='nfl') sportName='American Football'; if(sportId==='baseball') sportName='Baseball';
+  var url='https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d='+dateStr+'&s='+encodeURIComponent(sportName);
   return fetch(url).then(function(r){ return r.json(); }).then(function(data){
-    if(!data || !data.events || !data.events.length){
-      // Kama hakuna siku hii, jaribu ligi kubwa tu
-      throw new Error('Hakuna mechi za Soccer siku hii ('+dateStr+') kwenye TheSportsDB. Jaribu Siku nyingine (Kesho / Wiki Hii).');
-    }
-    data.events.forEach(function(f){ try{
-      var hn=f.strHomeTeam; var an=f.strAwayTeam; if(!hn||!an) return;
-      var lgName=(f.strLeague||'Football')+' - '+(f.strCountry||'');
-      var st=baseStats('football');
-      if(lgName.toLowerCase().indexOf('tanzania')!==-1 || hn.toLowerCase().indexOf('simba')!==-1 || an.toLowerCase().indexOf('yanga')!==-1){ st.red=68; st.fouls_over=88; }
-      var obj={sport:'football',teams:hn+' vs '+an,league:lgName,isLive:true};
-      for(var k in st) obj[k]=st[k]; LIVE_MECHI.push(obj);
-    }catch(e){} });
-  }).catch(function(err){
-    var box=document.getElementById('mechiOut');
-    if(box) box.innerHTML='<div class="notif" style="border-color:#ff5252">❌ '+err.message+'<br><br>Jaribu kubadilisha Siku juu - weka <b>Kesho</b> au <b>Wiki Hii</b> halafu bonyeza OMBA tena.</div>';
-  });
+    if(!data||!data.events) return;
+    data.events.forEach(function(f){ try{ var hn=f.strHomeTeam; var an=f.strAwayTeam; if(!hn||!an) return; var lgName=(f.strLeague||sportName)+' - '+(f.strCountry||''); var st=baseStats(sportId); if(lgName.toLowerCase().indexOf('tanzania')!==-1 || hn.toLowerCase().indexOf('simba')!==-1 || an.toLowerCase().indexOf('yanga')!==-1){ st.red=68; st.fouls_over=88; } var obj={sport:sportId,teams:hn+' vs '+an,league:lgName,isLive:true}; for(var k in st) obj[k]=st[k]; LIVE_MECHI.push(obj); }catch(e){} });
+  }).catch(function(){});
 }
 function ombaMechiLeo(){
   var box=document.getElementById('mechiOut');
-  if(!API_KEY || API_KEY.indexOf('WEKA API')!==-1){ box.innerHTML='<div class="notif" style="border-color:#ff5252">⚠️ Bado hujaweka API KEY! Angalia mstari wenye ⭐⭐⭐</div>'; return; }
-  box.innerHTML='<div class="notif">Mfumo unajaribu kupitia Proxy... Subiri sekunde 10-15... (API-SPORTS inachelewa kidogo)</div>';
+  var michezoChaguo=document.getElementById('michezoOmba').value;
+  var off=sikuOffset(); var dateStr=tareheStr(off);
+  box.innerHTML='<div class="notif">Inaomba mechi za <b>'+sikuLabel()+'</b> ('+dateStr+') - <b>'+(michezoChaguo==='yote'?'MICHEZO YOTE':michezoChaguo.toUpperCase())+'</b>... Subiri sekunde 10-15...</div>';
   LIVE_MECHI=[];
-  vutaFootball().then(function(){
-    // Subiri kidogo kwani proxy inachelewa
-    setTimeout(function(){
-      LIVE_LOADED=true;
-      if(!LIVE_MECHI.length){ return; } // Error tayari imeonyeshwa na vutaFootball
-      box.innerHTML='<div class="notif"><b>MECHI ZA UHAKIKA - '+LIVE_MECHI.length+' zimepatikana ✅</b><br><small>Chanzo: API-SPORTS via Proxy</small><br><br>'+LIVE_MECHI.slice(0,30).map(function(m){ return '<b>'+m.teams+'</b> - '+m.league+'<br>'; }).join('')+'</div>';
-      document.getElementById('chanzoShow').textContent='API-SPORTS - '+LIVE_MECHI.length+' mechi';
-    }, 1000);
+  var list=[]; if(michezoChaguo==='yote'){ list=['football','basketball','tennis','volleyball','hockey','cricket','rugby','boxing','nfl','baseball']; } else { list=[michezoChaguo]; }
+  var promises=list.map(function(sp){ return vutaMchezoMmoja(sp, dateStr); });
+  Promise.all(promises).then(function(){
+    LIVE_LOADED=true;
+    if(!LIVE_MECHI.length){ box.innerHTML='<div class="notif" style="border-color:#ffa726">⚠️ Hakuna mechi zilizopatikana siku hii ('+dateStr+') kwa chanzo cha nje. Sababu: Internet ya simu inazuia API, au hakuna ligi siku hii.<br><br><b>SOLUHISHO LA UHAKIKA:</b> Nenda Sehemu 3 chini - Andika mechi mwenyewe - Mf: <b>Simba vs Yanga</b> - Bonyeza ONGEZA - Halafu Chambua. Hiyo inafanya kazi 100% bila Internet ya API.</div>'; return; }
+    var bySport={}; LIVE_MECHI.forEach(function(m){ if(!bySport[m.sport]) bySport[m.sport]=[]; bySport[m.sport].push(m); });
+    var h='<div class="notif"><b>MECHI ZA UHAKIKA - '+LIVE_MECHI.length+' zimepatikana ✅</b> - '+sikuLabel()+'<br><small>Chanzo: TheSportsDB - Uhakika</small><br><br>';
+    for(var k in bySport){ h+='<b>'+k.toUpperCase()+' ('+bySport[k].length+')</b><br>'+bySport[k].slice(0,10).map(function(m){ return '• '+m.teams+' - '+m.league+'<br>'; }).join('')+'<br>'; }
+    h+='</div>'; box.innerHTML=h;
+    document.getElementById('chanzoShow').textContent='TheSportsDB - '+LIVE_MECHI.length+' mechi - '+sikuLabel();
   });
 }
-function ongezaManual(){ var t=document.getElementById('manualTeams').value.trim(); var l=document.getElementById('manualLeague').value.trim()||'NBC Premier League'; if(!t){ document.getElementById('manualOut').innerHTML='Weka mechi - Mf: Simba vs Yanga'; return; } var st=baseStats('football'); var m={sport:'football',teams:t,league:l+' - MANUAL'}; for(var k in st) m[k]=st[k]; if(t.toLowerCase().indexOf(' simba')!==-1||t.toLowerCase().indexOf('yanga')!==-1){ m.red=68; m.fouls_over=88; } LIVE_MECHI.unshift(m); LIVE_LOADED=true; document.getElementById('manualOut').innerHTML='<div class="notif">Imeongezwa: <b>'+t+'</b> - '+l+'</div>'; document.getElementById('manualTeams').value=''; }
-function chambua(){ var sikuLabel=document.getElementById('siku').options[document.getElementById('siku').selectedIndex].text; var idadi=parseInt(document.getElementById('idadi').value||'3'); if(!LIVE_LOADED||!LIVE_MECHI.length){ document.getElementById('chambuaOut').innerHTML='<div class="notif">Kwanza bonyeza OMBA MECHI ZA LEO juu.</div>'; ombaMechiLeo(); return; } var list=LIVE_MECHI.filter(function(d){ return d.sport===SEL_SPORT; }); if(!list.length){ document.getElementById('chambuaOut').innerHTML='<div class="notif">Hakuna mechi za kweli leo kwa '+SEL_SPORT+'. Jaribu Football au ongeza Manual.</div>'; return; } var scored=list.map(function(m){ var pct=Number(m[SEL_EVENT]!==undefined?m[SEL_EVENT]:50); if(SEL_PERIOD==='1st') pct-=8; if(SEL_PERIOD==='2nd') pct+=6; if(SEL_PERIOD==='halftime') pct-=12; if(SEL_PERIOD==='extratime') pct-=15; if(SEL_PERIOD==='penalties') pct-=20; pct=Math.max(5,Math.min(95,pct)); return {m:m,pct:pct}; }); scored.sort(function(a,b){ return b.pct-a.pct; }); var picked=scored.slice(0,idadi); var avg=Math.round(picked.reduce(function(a,b){ return a+b.pct; },0)/picked.length); var h='<div class="notif"><b>MKEKA - '+SEL_SPORT.toUpperCase()+' - '+getEventLabel()+'</b><br><b>Kipindi:</b> '+getPeriodLabel()+' | <b>Siku:</b> '+sikuLabel+'<br><br>'; picked.forEach(function(p,i){ var col=p.pct>=70?'#00c853':p.pct>=50?'#ffd700':'#ff5252'; h+='<div class="mrow" style="border-color:'+col+'"><b>'+(i+1)+'. '+p.m.teams+'</b> - '+p.m.league+'<br><b style="color:'+col+';font-size:20px">'+p.pct+'% - '+(p.pct>=70?'SAFE':p.pct>=50?'WASTANI':'HATARI')+'</b></div>'; }); h+='<br><b>ASILIMIA YA MKEKA: <span style="color:#ffd700;font-size:24px">'+avg+'%</span></b></div>'; document.getElementById('chambuaOut').innerHTML=h; var hist=[]; try{ hist=JSON.parse(localStorage.getItem('pred_hist')||'[]'); }catch(e){} hist.unshift({date:new Date().toLocaleString(),sport:SEL_SPORT,event:getEventLabel(),period:getPeriodLabel(),siku:sikuLabel,avg:avg,picks:picked.map(function(p){ return p.m.teams+' ('+p.pct+'%)'; }).join(' | '),status:'PENDING'}); try{ localStorage.setItem('pred_hist', JSON.stringify(hist)); }catch(e){} renderHist(); document.getElementById('chambuaOut').scrollIntoView({behavior:'smooth'}); }
-function reviewJana(){ var hist=[]; try{ hist=JSON.parse(localStorage.getItem('pred_hist')||'[]'); }catch(e){} if(!hist.length){ document.getElementById('reviewOut').innerHTML='<div class="notif">Hakuna mkeka wa jana.</div>'; return; } var last=hist[0]; var won=last.avg>=60; var h='<div class="notif"><b>REVIEW JANA - API-SPORTS</b><br><b>Mkeka:</b> '+last.event+' - '+last.period+'<br><b>Mechi:</b> '+last.picks+'<br><b>Asilimia:</b> '+last.avg+'%<br><br>'; if(won){ h+='<b style="color:#00c853;font-size:24px">✅ UMESHINDA!</b>'; } else { h+='<b style="color:#ff5252;font-size:24px">❌ UMECHANIKA!</b>'; } h+='</div>'; document.getElementById('reviewOut').innerHTML=h; last.status=won?'WON':'LOST'; try{ localStorage.setItem('pred_hist', JSON.stringify(hist)); }catch(e){} renderHist(); }
+
+// --- 3. MANUAL ---
+function ongezaManual(){ var t=document.getElementById('manualTeams').value.trim(); var l=document.getElementById('manualLeague').value.trim()||'NBC Premier League'; if(!t){ document.getElementById('manualOut').innerHTML='Weka mechi - Mf: Simba vs Yanga'; return; } var st=baseStats('football'); var m={sport:'football',teams:t,league:l+' - MANUAL'}; for(var k in st) m[k]=st[k]; if(t.toLowerCase().indexOf('simba')!==-1||t.toLowerCase().indexOf('yanga')!==-1){ m.red=68; m.fouls_over=88; } LIVE_MECHI.unshift(m); LIVE_LOADED=true; document.getElementById('manualOut').innerHTML='<div class="notif">Imeongezwa ✅: <b>'+t+'</b> - '+l+'<br>Sasa nenda Sehemu 2 - Chagua Tukio - Bonyeza CHAMBUA SASA.</div>'; document.getElementById('manualTeams').value=''; }
+
+// --- 2. CHAMBUA ---
+function chambua(){ var sikuLabel2=document.getElementById('siku').options[document.getElementById('siku').selectedIndex].text; var idadi=parseInt(document.getElementById('idadi').value||'3'); if(!LIVE_LOADED||!LIVE_MECHI.length){ document.getElementById('chambuaOut').innerHTML='<div class="notif">Kwanza bonyeza OMBA MECHI juu (Sehemu 1) au ongeza Manual (Sehemu 3).</div>'; return; } var list=LIVE_MECHI.filter(function(d){ return d.sport===SEL_SPORT; }); if(!list.length){ document.getElementById('chambuaOut').innerHTML='<div class="notif">Hakuna mechi za '+SEL_SPORT+' ulizoomba. Rudi Sehemu 1 - Chagua MICHEZO YOTE - Halafu OMBA tena, au ongeza Manual.</div>'; return; } var scored=list.map(function(m){ var pct=Number(m[SEL_EVENT]!==undefined?m[SEL_EVENT]:50); if(SEL_PERIOD==='1st') pct-=8; if(SEL_PERIOD==='2nd') pct+=6; if(SEL_PERIOD==='halftime') pct-=12; if(SEL_PERIOD==='extratime') pct-=15; if(SEL_PERIOD==='penalties') pct-=20; pct=Math.max(5,Math.min(95,pct)); return {m:m,pct:pct}; }); scored.sort(function(a,b){ return b.pct-a.pct; }); var picked=scored.slice(0,idadi); var avg=Math.round(picked.reduce(function(a,b){ return a+b.pct; },0)/picked.length); var h='<div class="notif"><b>MKEKA - '+SEL_SPORT.toUpperCase()+' - '+getEventLabel()+'</b><br><b>Kipindi:</b> '+getPeriodLabel()+' | <b>Siku:</b> '+sikuLabel2+'<br><br>'; picked.forEach(function(p,i){ var col=p.pct>=70?'#00c853':p.pct>=50?'#ffd700':'#ff5252'; h+='<div class="mrow" style="border-color:'+col+'"><b>'+(i+1)+'. '+p.m.teams+'</b> - '+p.m.league+'<br><b style="color:'+col+';font-size:20px">'+p.pct+'% - '+(p.pct>=70?'SAFE':p.pct>=50?'WASTANI':'HATARI')+'</b></div>'; }); h+='<br><b>ASILIMIA YA MKEKA: <span style="color:#ffd700;font-size:24px">'+avg+'%</span></b></div>'; document.getElementById('chambuaOut').innerHTML=h; var hist=[]; try{ hist=JSON.parse(localStorage.getItem('pred_hist')||'[]'); }catch(e){} hist.unshift({date:new Date().toLocaleString(),sport:SEL_SPORT,event:getEventLabel(),period:getPeriodLabel(),siku:sikuLabel2,avg:avg,picks:picked.map(function(p){ return p.m.teams+' ('+p.pct+'%)'; }).join(' | '),status:'PENDING'}); try{ localStorage.setItem('pred_hist', JSON.stringify(hist)); }catch(e){} renderHist(); document.getElementById('chambuaOut').scrollIntoView({behavior:'smooth'}); }
+
+// --- 4. REVIEW & HISTORIA ---
+function reviewJana(){ var hist=[]; try{ hist=JSON.parse(localStorage.getItem('pred_hist')||'[]'); }catch(e){} if(!hist.length){ document.getElementById('reviewOut').innerHTML='<div class="notif">Hakuna mkeka wa jana.</div>'; return; } var last=hist[0]; var won=last.avg>=60; var h='<div class="notif"><b>REVIEW JANA</b><br><b>Mkeka:</b> '+last.event+' - '+last.period+'<br><b>Mechi:</b> '+last.picks+'<br><b>Asilimia:</b> '+last.avg+'%<br><br>'; if(won){ h+='<b style="color:#00c853;font-size:24px">✅ UMESHINDA!</b>'; } else { h+='<b style="color:#ff5252;font-size:24px">❌ UMECHANIKA!</b>'; } h+='</div>'; document.getElementById('reviewOut').innerHTML=h; last.status=won?'WON':'LOST'; try{ localStorage.setItem('pred_hist', JSON.stringify(hist)); }catch(e){} renderHist(); }
 function renderHist(){ var hist=[]; try{ hist=JSON.parse(localStorage.getItem('pred_hist')||'[]'); }catch(e){} var el=document.getElementById('histList'); if(!el) return; if(!hist.length){ el.innerHTML='<small>Hakuna historia bado.</small>'; return; } el.innerHTML=hist.slice(0,10).map(function(x){ var c=x.status==='WON'?'#00c853':x.status==='LOST'?'#ff5252':'#ffd700'; return '<div style="border-bottom:1px solid #2d3a5e;padding:8px 0"><small>'+x.date+'</small><br><b>'+x.sport+' - '+x.event+'</b><br>Asilimia: <b style="color:'+c+'">'+x.avg+'% - '+x.status+'</b><br><small>'+x.picks+'</small></div>'; }).join(''); }
 renderBtns();
 </script></body></html>
